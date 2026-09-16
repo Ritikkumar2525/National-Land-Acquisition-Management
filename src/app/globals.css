@@ -1,26 +1,366 @@
 @import "tailwindcss";
 
+/* ── Design Tokens ─────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary palette */
+  --c-primary: #052424;
+  --c-primary-light: #0A3D3D;
+  --c-primary-lighter: #0F5252;
+  --c-primary-dark: #031818;
+
+  /* Accent colors */
+  --c-accent: #5DFBC1;
+  --c-accent-bright: #ABFF02;
+  --c-accent-dim: rgba(93, 251, 193, 0.15);
+
+  /* Surfaces */
+  --c-surface: #FFFFFF;
+  --c-surface-alt: #F0F5F4;
+  --c-surface-dark: #052424;
+  --c-surface-elevated: rgba(255, 255, 255, 0.05);
+
+  /* Text */
+  --c-text: #052424;
+  --c-text-secondary: #4A6363;
+  --c-text-muted: #7A9494;
+  --c-text-inverse: #FFFFFF;
+  --c-text-inverse-muted: rgba(255, 255, 255, 0.6);
+
+  /* Semantic */
+  --c-danger: #FB6B3C;
+  --c-success: #22C55E;
+  --c-warning: #F59E0B;
+  --c-info: #3B82F6;
+
+  /* Borders */
+  --c-border: rgba(5, 36, 36, 0.12);
+  --c-border-light: rgba(5, 36, 36, 0.06);
+  --c-border-inverse: rgba(255, 255, 255, 0.15);
+
+  /* Spacing */
+  --spacing-site: clamp(1.25rem, 5.128vw, 6rem);
+
+  /* Fonts */
+  --font-primary: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+  /* Easing */
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Transitions */
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 300ms var(--ease-out);
+  --transition-slow: 600ms var(--ease-smooth);
+  --transition-reveal: 1200ms var(--ease-smooth);
 }
 
+/* ── Tailwind Theme ────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--c-primary);
+  --color-primary-light: var(--c-primary-light);
+  --color-accent: var(--c-accent);
+  --color-accent-bright: var(--c-accent-bright);
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surface-alt);
+  --color-danger: var(--c-danger);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --font-sans: var(--font-primary);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base Styles ───────────────────────────────────────── */
+*,
+::after,
+::before {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--c-surface);
+  color: var(--c-text);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Smooth scrolling with Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+::selection {
+  background-color: var(--c-accent);
+  color: var(--c-primary);
+}
+
+/* ── Typography Scale ──────────────────────────────────── */
+.title-hero {
+  font-size: clamp(2.5rem, 5.7vw, 9rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.title-h1 {
+  font-size: clamp(2rem, 4.5vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.title-h2 {
+  font-size: clamp(1.5rem, 2.4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.title-h3 {
+  font-size: clamp(1.25rem, 1.56vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.title-h4 {
+  font-size: clamp(1.125rem, 1.3vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.body-large {
+  font-size: clamp(1.125rem, 1.2vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.body-base {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.body-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.label-lg {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.mono-number {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--c-text-muted);
+}
+
+/* ── Site Container ────────────────────────────────────── */
+.site-container {
+  width: 100%;
+  padding-left: var(--spacing-site);
+  padding-right: var(--spacing-site);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Cross Markers ─────────────────────────────────────── */
+.cross-marker {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.2;
+}
+
+.cross-marker::before,
+.cross-marker::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+}
+
+.cross-marker::before {
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cross-marker::after {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cross-marker.top-left { top: 0; left: 0; }
+.cross-marker.top-right { top: 0; right: 0; }
+.cross-marker.bottom-left { bottom: 0; left: 0; }
+.cross-marker.bottom-right { bottom: 0; right: 0; }
+
+/* ── Link Hover Animation ──────────────────────────────── */
+.link-hover {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.link-hover::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+  will-change: transform;
+}
+
+.link-hover:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ── Section Reveal Animation ──────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease-smooth), transform 1.2s var(--ease-smooth);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ── Glassmorphism ─────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(5, 36, 36, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ── Gradient Text ─────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--c-accent), var(--c-accent-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow Effect ───────────────────────────────────────── */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(93, 251, 193, 0.3),
+              0 0 60px rgba(93, 251, 193, 0.1);
+}
+
+.glow-accent-bright {
+  box-shadow: 0 0 20px rgba(171, 255, 2, 0.3),
+              0 0 60px rgba(171, 255, 2, 0.1);
+}
+
+/* ── Custom Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--c-primary-light);
+  border-radius: 3px;
+}
+
+/* ── Page Transitions ──────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+}
+
+.page-enter-active {
+  opacity: 1;
+  transition: opacity 0.5s var(--ease-smooth);
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+/* ── Utility ───────────────────────────────────────────── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Map container needs explicit height */
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Responsive Grid ───────────────────────────────────── */
+@media (min-width: 1024px) {
+  :root {
+    --spacing-site: clamp(2rem, 3.646vw, 5.8rem);
+  }
 }

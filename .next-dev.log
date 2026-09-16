@@ -1,0 +1,13 @@
+▲ Next.js 16.3.5 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://172.22.19.62:3000
+✓ Ready in 371ms
+⚠ Warning: Next.js ignored package-lock.json in /Users/ritikkumar because it is outside the current Git repository (/Users/ritikkumar/Desktop/Land_Acquisition/nlams).
+ To use this directory, set `outputFileTracingRoot` in your Next.js config.
+
+✓ Running next.config.ts took 20ms
+
+○ Compiling / ...
+ GET / 200 in 5.8s (next.js: 5.6s, application-code: 186ms)
+ GET / 200 in 53ms (next.js: 4ms, application-code: 49ms)
+[?25h

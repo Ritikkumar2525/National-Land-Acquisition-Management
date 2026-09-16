@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  transpilePackages: ["maplibre-gl"],
+  experimental: {},
+  devIndicators: false,
 };
 
 export default nextConfig;
