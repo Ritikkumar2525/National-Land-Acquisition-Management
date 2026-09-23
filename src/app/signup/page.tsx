@@ -2,23 +2,20 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { HeroScene } from '@/components/three/HeroScene';
 
 export default function SignupPage() {
   const router = useRouter();
-  const [step, setStep] = useState<'form' | 'phone-otp' | 'google-otp'>('form');
+  const [step, setStep] = useState<'form' | 'email-otp' | 'google-otp'>('form');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [otp, setOtp] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
 
   const handleInitialSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStep('phone-otp');
+    setStep('email-otp');
   };
 
   const handleGoogleSignup = () => {
@@ -100,34 +97,7 @@ export default function SignupPage() {
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="text-[10px]  text-white/50 uppercase tracking-wider">Phone Number</label>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-transparent border-b border-white/10 text-white text-sm placeholder:text-white/20 pb-1.5 focus:outline-none focus:border-[#FB6B3C] transition-colors"
-                    required
-                  />
-                </div>
 
-                <div className="space-y-1.5 relative">
-                  <label className="text-[10px]  text-white/50 uppercase tracking-wider">Password</label>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-transparent border-b border-white/10 text-white text-sm placeholder:text-white/20 pb-1.5 focus:outline-none focus:border-[#FB6B3C] transition-colors pr-8"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-0 bottom-1.5 text-white/40 hover:text-white transition-colors"
-                  >
-                    {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
 
                 <button
                   type="submit"
@@ -162,7 +132,7 @@ export default function SignupPage() {
             </div>
           )}
 
-          {(step === 'phone-otp' || step === 'google-otp') && (
+          {(step === 'email-otp' || step === 'google-otp') && (
             <div className="animate-in fade-in slide-in-from-right-4 duration-500 h-full flex flex-col justify-center">
               <button 
                 onClick={() => setStep('form')}
@@ -173,8 +143,8 @@ export default function SignupPage() {
               
               <h2 className="text-2xl font-bold text-white mb-2">Verify it's you</h2>
               <p className="text-white/50 text-xs mb-8 leading-relaxed">
-                {step === 'phone-otp' 
-                  ? `We've sent a 6-digit code to your phone number ${phone ? `(${phone})` : ''}.` 
+                {step === 'email-otp' 
+                  ? `We've sent a 6-digit code to your email address ${email ? `(${email})` : ''}.` 
                   : `Please verify the OTP sent to your Gmail address to securely connect your Google account.`}
               </p>
 
