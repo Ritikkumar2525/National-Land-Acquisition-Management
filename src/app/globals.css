@@ -2,6 +2,9 @@
 
 /* ── Design Tokens ─────────────────────────────────────── */
 :root {
+  --font-primary: 'Calibri', 'Carlito', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-secondary: 'Calibri', 'Carlito', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  
   /* Primary palette */
   --c-primary: #052424;
   --c-primary-light: #0A3D3D;

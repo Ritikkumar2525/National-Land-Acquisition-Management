@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 
@@ -12,61 +12,64 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 10);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { label: "Features", href: "#features" },
-    { label: "Architecture", href: "#architecture" },
-    { label: "AI", href: "#ai" },
-    { label: "GIS", href: "#gis" },
-    { label: "About", href: "#about" },
+    { label: "Features", hasDropdown: true },
+    { label: "Company", hasDropdown: true },
+    { label: "Enterprise", hasDropdown: true },
+    { label: "Help", hasDropdown: true },
+    { label: "Docs", hasDropdown: true },
+    { label: "AI", hasDropdown: true },
+    { label: "Pricing", hasDropdown: false },
   ];
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
         isScrolled
-          ? "glass-dark py-3"
+          ? "bg-[#000000]/80 backdrop-blur-md border-white/5 py-4"
           : "bg-transparent py-5"
       )}
     >
-      <div className="site-container flex items-center justify-between">
+      <div className="w-full max-w-[1400px] mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="relative z-50 transition-opacity hover:opacity-80">
+        <Link href="/" className="relative z-50 flex-shrink-0">
           <Logo />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Desktop Nav - Centered */}
+        <nav className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
           {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-sm font-medium text-white/70 hover:text-white transition-colors link-hover"
-            >
-              {link.label}
-            </a>
+            <div key={link.label} className="group relative cursor-pointer flex items-center gap-1.5">
+              <span className="text-[14px] font-medium text-white/70 hover:text-white transition-colors">
+                {link.label}
+              </span>
+              {link.hasDropdown && (
+                <ChevronDown className="w-3.5 h-3.5 text-white/50 group-hover:text-white transition-colors" />
+              )}
+            </div>
           ))}
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-6 relative z-50">
+        <div className="hidden md:flex items-center gap-5 relative z-50">
           <Link
             href="/login"
-            className="text-sm font-medium text-white/70 hover:text-white transition-colors link-hover"
+            className="text-[14px] font-medium text-white/70 hover:text-white transition-colors"
           >
-            Login
+            Log in
           </Link>
           <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--c-accent-bright)] text-[var(--c-primary)] text-sm font-medium rounded-lg hover:brightness-110 transition-all duration-300"
+            href="/signup"
+            className="inline-flex items-center justify-center px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white text-[14px] font-medium rounded-full transition-all duration-200"
           >
-            Request Demo
+            Get started
           </Link>
         </div>
 
@@ -82,7 +85,7 @@ export function Navbar() {
         {/* Mobile Menu Overlay */}
         <div
           className={cn(
-            "fixed inset-0 bg-[var(--c-primary)] z-40 flex flex-col justify-center px-8 transition-all duration-500",
+            "fixed inset-0 bg-[#052424] z-40 flex flex-col justify-center px-8 transition-all duration-500",
             mobileMenuOpen
               ? "opacity-100 visible"
               : "opacity-0 invisible pointer-events-none"
@@ -92,8 +95,8 @@ export function Navbar() {
             {navLinks.map((link, i) => (
               <a
                 key={link.label}
-                href={link.href}
-                className="text-4xl sm:text-5xl font-light tracking-tight text-white transition-all duration-500 hover:translate-x-2"
+                href="#"
+                className="text-4xl sm:text-5xl font-light tracking-tight text-white transition-all duration-500 hover:translate-x-2 flex items-center gap-2"
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
                   transitionDelay: mobileMenuOpen ? `${i * 50}ms` : "0ms",
@@ -118,17 +121,17 @@ export function Navbar() {
             >
               <Link
                 href="/login"
-                className="text-xl font-medium text-white hover:text-[var(--c-accent)]"
+                className="text-xl font-medium text-white hover:text-white/80"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Login
+                Log in
               </Link>
               <Link
-                href="/dashboard"
-                className="inline-flex items-center justify-center px-8 py-4 bg-[var(--c-accent-bright)] text-[var(--c-primary)] font-medium rounded-lg hover:brightness-110 transition-all"
+                href="/signup"
+                className="inline-flex items-center justify-center px-8 py-4 bg-white/10 border border-white/10 text-white font-medium rounded-full hover:bg-white/20 transition-all"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Request Demo
+                Get started
               </Link>
             </div>
           </nav>

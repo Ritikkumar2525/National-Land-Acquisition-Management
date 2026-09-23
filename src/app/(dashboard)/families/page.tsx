@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Users, Search, Filter, Home, UserPlus, 
   MapPin, CheckCircle2, AlertCircle, FileText,
-  Activity, Download
+  Activity, Download, X, Briefcase, GraduationCap
 } from "lucide-react";
 import { mockFamilies, mockProjects } from "@/lib/mock-data";
 
 export default function FamiliesPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [rrFilter, setRrFilter] = useState("all");
+  const [selectedFamily, setSelectedFamily] = useState<any>(null);
 
   // Calculate aggregates
   const totalFamilies = mockFamilies.length;
@@ -197,7 +198,7 @@ export default function FamiliesPage() {
                       </div>
                     </td>
                     <td className="p-4 text-right">
-                      <button className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary flex items-center justify-end gap-1 ml-auto">
+                      <button onClick={() => setSelectedFamily(fam)} className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary flex items-center justify-end gap-1 ml-auto">
                         <FileText className="w-3.5 h-3.5" /> Dossier
                       </button>
                     </td>
@@ -216,6 +217,140 @@ export default function FamiliesPage() {
           </table>
         </div>
       </motion.div>
+
+      {/* MODALS OVERLAY */}
+      <AnimatePresence>
+        {selectedFamily && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          >
+            {/* Backdrop */}
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedFamily(null)} />
+            
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              className="relative w-full max-w-3xl bg-[#0a1414] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            >
+              {/* Modal Header */}
+              <div className="flex flex-col md:flex-row items-start justify-between p-6 border-b border-white/5 bg-black/20 gap-4">
+                <div className="flex gap-4 items-center">
+                  <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/80 font-mono text-2xl">
+                    {selectedFamily.headOfFamily.charAt(0)}
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+                      {selectedFamily.headOfFamily}
+                      <span className="px-2 py-0.5 rounded text-[10px] bg-white/10 text-white/60 border border-white/20 uppercase tracking-widest font-mono ml-2">
+                        ID: {selectedFamily.id}
+                      </span>
+                    </h2>
+                    <p className="text-sm text-white/50 mt-1 flex items-center gap-2 font-secondary">
+                      <MapPin className="w-3.5 h-3.5" /> {selectedFamily.address}
+                    </p>
+                  </div>
+                </div>
+                <button onClick={() => setSelectedFamily(null)} className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-white/50 hover:text-white transition-colors">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 overflow-y-auto space-y-6">
+                
+                {/* Stats Grid */}
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Total Members</p>
+                    <p className="text-2xl text-white font-medium flex items-center gap-2"><Users className="w-5 h-5 text-white/40"/> {selectedFamily.members}</p>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Associated Parcel</p>
+                    <p className="text-lg text-white font-mono mt-1">{selectedFamily.parcelId}</p>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">R&R Status</p>
+                    <div className="mt-1 flex items-center gap-1.5 px-2 py-1 w-fit rounded bg-[#ABFF02]/10 border border-[#ABFF02]/20 text-[#ABFF02] text-[10px] font-mono uppercase tracking-wider">
+                      <CheckCircle2 className="w-3 h-3" /> {selectedFamily.rrStatus.replace('-', ' ')}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Family Members Matrix */}
+                <div className="bg-black/40 border border-white/10 rounded-xl overflow-hidden">
+                  <div className="p-4 border-b border-white/5 bg-white/[0.02]">
+                    <h3 className="text-sm font-medium text-white flex items-center gap-2"><Users className="w-4 h-4 text-[#5DFBC1]"/> Dependents & Members</h3>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-white/5 text-[10px] font-mono text-white/40 uppercase tracking-widest">
+                          <th className="p-3 font-normal">Name</th>
+                          <th className="p-3 font-normal">Relation</th>
+                          <th className="p-3 font-normal">Age</th>
+                          <th className="p-3 font-normal">Occupation/Skill</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5">
+                        <tr className="hover:bg-white/[0.02] transition-colors">
+                          <td className="p-3 text-sm text-white font-secondary">Raj Kumari</td>
+                          <td className="p-3 text-sm text-white/60 font-secondary">Spouse</td>
+                          <td className="p-3 text-sm text-white/60 font-mono">42</td>
+                          <td className="p-3 text-sm text-white/60 font-secondary flex items-center gap-2"><Briefcase className="w-3.5 h-3.5"/> Homemaker</td>
+                        </tr>
+                        <tr className="hover:bg-white/[0.02] transition-colors">
+                          <td className="p-3 text-sm text-white font-secondary">Ankit {selectedFamily.headOfFamily.split(' ')[1] || 'Kumar'}</td>
+                          <td className="p-3 text-sm text-white/60 font-secondary">Son</td>
+                          <td className="p-3 text-sm text-white/60 font-mono">21</td>
+                          <td className="p-3 text-sm text-white/60 font-secondary flex items-center gap-2"><GraduationCap className="w-3.5 h-3.5"/> Undergraduate Student</td>
+                        </tr>
+                        <tr className="hover:bg-white/[0.02] transition-colors">
+                          <td className="p-3 text-sm text-white font-secondary">Priya {selectedFamily.headOfFamily.split(' ')[1] || 'Kumari'}</td>
+                          <td className="p-3 text-sm text-white/60 font-secondary">Daughter</td>
+                          <td className="p-3 text-sm text-white/60 font-mono">18</td>
+                          <td className="p-3 text-sm text-white/60 font-secondary flex items-center gap-2"><GraduationCap className="w-3.5 h-3.5"/> High School</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* R&R Package Eligibility */}
+                <div className="bg-black/40 border border-white/10 rounded-xl p-5">
+                  <h3 className="text-sm font-medium text-white mb-4">Rehabilitation & Resettlement Package</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="p-4 rounded-lg border border-[#5DFBC1]/20 bg-[#5DFBC1]/5">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Home className="w-4 h-4 text-[#5DFBC1]" />
+                        <h4 className="text-sm font-medium text-[#5DFBC1]">Housing Resettlement</h4>
+                      </div>
+                      <p className="text-xs text-white/60 font-secondary leading-relaxed">Eligible for Plot No. 45 in Resettlement Colony Sector-B. Includes construction allowance of ₹1,50,000.</p>
+                    </div>
+                    <div className="p-4 rounded-lg border border-white/10 bg-white/5">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Briefcase className="w-4 h-4 text-white/60" />
+                        <h4 className="text-sm font-medium text-white/80">Skill Development</h4>
+                      </div>
+                      <p className="text-xs text-white/60 font-secondary leading-relaxed">Son (Ankit) enrolled in ITI Vocational Training Program under R&R Skill Development scheme.</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              
+              <div className="p-4 border-t border-white/5 bg-black/20 flex justify-end gap-3">
+                <button onClick={() => setSelectedFamily(null)} className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-white transition-colors">Close</button>
+                <button className="px-4 py-2 bg-[#ABFF02] hover:bg-[#bbf041] text-black font-medium rounded-lg text-sm transition-colors">Update R&R Status</button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
+

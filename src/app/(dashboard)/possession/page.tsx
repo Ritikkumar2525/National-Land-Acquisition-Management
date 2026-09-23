@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Landmark, Search, Filter, ShieldCheck, 
-  Map, FileText, CheckCircle2, ChevronRight, Download
+  Map, FileText, CheckCircle2, ChevronRight, Download, X, Stamp, ShieldAlert
 } from "lucide-react";
 import { mockPossessions, mockParcels, mockProjects } from "@/lib/mock-data";
 
 export default function PossessionPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [selectedCertificate, setSelectedCertificate] = useState<any>(null);
 
   // Calculate aggregates
   const totalPossessions = mockPossessions.length;
@@ -198,7 +199,7 @@ export default function PossessionPage() {
                     </td>
                     <td className="p-4 text-right">
                       {poss.documents.length > 0 ? (
-                        <button className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary flex items-center justify-end gap-1 ml-auto">
+                        <button onClick={() => setSelectedCertificate(poss)} className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary flex items-center justify-end gap-1 ml-auto">
                           <FileText className="w-3.5 h-3.5" /> View Certificate
                         </button>
                       ) : (
@@ -220,6 +221,117 @@ export default function PossessionPage() {
           </table>
         </div>
       </motion.div>
+
+      {/* MODALS OVERLAY */}
+      <AnimatePresence>
+        {selectedCertificate && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          >
+            {/* Backdrop */}
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedCertificate(null)} />
+            
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              className="relative w-full max-w-2xl bg-[#0a1414] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between p-6 border-b border-white/5 bg-black/20">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-[#5DFBC1]/10 border border-[#5DFBC1]/20 flex items-center justify-center text-[#5DFBC1]">
+                    <Stamp className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-white">Certificate of Possession</h2>
+                    <p className="text-sm text-white/50 mt-1 font-mono">ID: {selectedCertificate.id} • {mockProjects.find(p => p.id === selectedCertificate.projectId)?.name}</p>
+                  </div>
+                </div>
+                <button onClick={() => setSelectedCertificate(null)} className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-white/50 hover:text-white transition-colors">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Body - Styled like a formal document */}
+              <div className="p-8 overflow-y-auto bg-white/[0.02]">
+                
+                <div className="border-2 border-white/10 p-8 rounded bg-black/20 relative overflow-hidden">
+                  {/* Watermark */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+                    <ShieldCheck className="w-96 h-96" />
+                  </div>
+
+                  <div className="text-center mb-8">
+                    <h3 className="text-2xl font-serif text-white uppercase tracking-widest border-b border-white/10 pb-4 inline-block">Official Handover Record</h3>
+                  </div>
+
+                  <div className="space-y-6 relative z-10">
+                    <div className="flex justify-between items-end border-b border-white/5 pb-2">
+                      <span className="text-xs font-mono text-white/40 uppercase tracking-widest">Date of Record</span>
+                      <span className="text-sm font-mono text-white/90">{new Date(selectedCertificate.possessionDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                    </div>
+
+                    <div className="flex justify-between items-end border-b border-white/5 pb-2">
+                      <span className="text-xs font-mono text-white/40 uppercase tracking-widest">Acquired Parcel</span>
+                      <span className="text-sm font-mono text-[#ABFF02] bg-[#ABFF02]/10 px-2 py-0.5 rounded border border-[#ABFF02]/20">
+                        {mockParcels.find(p => p.id === selectedCertificate.parcelId)?.identifier || selectedCertificate.parcelId}
+                      </span>
+                    </div>
+
+                    <div className="flex justify-between items-end border-b border-white/5 pb-2">
+                      <span className="text-xs font-mono text-white/40 uppercase tracking-widest">Original Owner</span>
+                      <span className="text-sm font-secondary text-white/90">
+                        {mockParcels.find(p => p.id === selectedCertificate.parcelId)?.ownerName || 'Unknown Owner'}
+                      </span>
+                    </div>
+
+                    <div className="flex justify-between items-end border-b border-white/5 pb-2">
+                      <span className="text-xs font-mono text-white/40 uppercase tracking-widest">Handover Authority</span>
+                      <span className="text-sm font-secondary text-white/90 font-medium">
+                        {selectedCertificate.authority}
+                      </span>
+                    </div>
+
+                    <div className="mt-8 p-4 bg-[#5DFBC1]/5 border border-[#5DFBC1]/20 rounded text-sm text-[#5DFBC1]/80 font-secondary leading-relaxed italic text-center">
+                      "This document certifies that physical and legal possession of the aforementioned land parcel has been successfully transferred to the designated authority free from all encumbrances, pursuant to the Land Acquisition Act."
+                    </div>
+
+                    <div className="flex justify-between items-center mt-12 pt-8">
+                      <div className="text-center">
+                        <div className="w-32 h-px bg-white/20 mb-2 mx-auto" />
+                        <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Land Acquisition Officer</p>
+                      </div>
+                      
+                      <div className="w-16 h-16 rounded-full border border-[#FB6B3C]/40 flex items-center justify-center text-[#FB6B3C]/40 transform -rotate-12">
+                        <span className="text-[10px] font-mono uppercase tracking-widest font-bold">VERIFIED</span>
+                      </div>
+
+                      <div className="text-center">
+                        <div className="w-32 h-px bg-white/20 mb-2 mx-auto" />
+                        <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Authority Signatory</p>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+              
+              <div className="p-4 border-t border-white/5 bg-black/20 flex justify-end gap-3">
+                <button onClick={() => setSelectedCertificate(null)} className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-white transition-colors">Close</button>
+                <button className="px-4 py-2 bg-white text-black hover:bg-white/90 font-medium rounded-lg text-sm transition-colors flex items-center gap-2">
+                  <Download className="w-4 h-4" /> Download PDF
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
+

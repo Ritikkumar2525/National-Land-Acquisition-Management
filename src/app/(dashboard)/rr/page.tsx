@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   HeartHandshake, Search, Filter, Home, Briefcase, 
-  CheckCircle2, Clock, Calendar, Download, ChevronRight
+  CheckCircle2, Clock, Calendar, Download, ChevronRight, X, User, MapPin, Activity, FileText
 } from "lucide-react";
 import { mockRRRecords, mockFamilies, mockProjects } from "@/lib/mock-data";
 
 export default function RRPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
+  const [selectedRR, setSelectedRR] = useState<any>(null);
 
   // Calculate aggregates
   const totalRecords = mockRRRecords.length;
@@ -214,7 +215,7 @@ export default function RRPage() {
                         </span>
                       </div>
                       
-                      <button className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary flex items-center gap-1 mt-4">
+                      <button onClick={() => setSelectedRR(record)} className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary flex items-center gap-1 mt-4">
                         View Full Dossier <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -232,6 +233,134 @@ export default function RRPage() {
           )}
         </div>
       </motion.div>
+
+      {/* MODALS OVERLAY */}
+      <AnimatePresence>
+        {selectedRR && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          >
+            {/* Backdrop */}
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedRR(null)} />
+            
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              className="relative w-full max-w-2xl bg-[#0a1414] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between p-6 border-b border-white/5 bg-black/20">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <h2 className="text-xl font-semibold text-white">R&R Plan Execution</h2>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider border
+                        ${selectedRR.type === 'resettlement' ? 'bg-[#ABFF02]/10 border-[#ABFF02]/30 text-[#ABFF02]' : 'bg-[#5DFBC1]/10 border-[#5DFBC1]/30 text-[#5DFBC1]'}
+                      `}>
+                        {selectedRR.type}
+                    </span>
+                  </div>
+                  <p className="text-sm text-white/50 mt-1 font-mono">Record ID: {selectedRR.id} • {mockProjects.find(p => p.id === selectedRR.projectId)?.name}</p>
+                </div>
+                <button onClick={() => setSelectedRR(null)} className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-white/50 hover:text-white transition-colors">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 overflow-y-auto space-y-6">
+                
+                {/* Beneficiary Header */}
+                <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
+                      <User className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-medium text-white">{mockFamilies.find(f => f.id === selectedRR.familyId)?.headOfFamily}</h3>
+                      <p className="text-xs text-white/50 font-mono">Fam ID: {selectedRR.familyId}</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Plan Status</p>
+                    <p className={`text-sm font-mono mt-0.5 ${['rehabilitated', 'resettled'].includes(selectedRR.status) ? 'text-[#ABFF02]' : 'text-white'}`}>
+                      {selectedRR.status.toUpperCase().replace('-', ' ')}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Description & Benefits */}
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-[10px] font-mono text-white/40 uppercase tracking-widest flex items-center gap-2 mb-2">
+                      <FileText className="w-3.5 h-3.5" /> Approved Resolution
+                    </h3>
+                    <div className="bg-black/40 border border-white/10 rounded-lg p-4 text-sm text-white/80 font-secondary leading-relaxed">
+                      {selectedRR.description}
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h3 className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-2">Entitlements Delivered</h3>
+                    <div className="flex flex-col gap-2">
+                      {selectedRR.benefits.map((benefit: string, idx: number) => (
+                        <div key={idx} className="flex items-center justify-between p-3 bg-white/[0.02] border border-white/5 rounded-lg">
+                          <span className="text-sm text-white/90 font-secondary">{benefit}</span>
+                          <CheckCircle2 className="w-4 h-4 text-[#ABFF02]" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Timeline */}
+                <div className="bg-black/40 border border-white/10 rounded-xl p-5">
+                  <h3 className="text-sm font-medium text-white mb-4">Tracking Timeline</h3>
+                  <div className="space-y-4 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px before:h-full before:w-0.5 before:bg-white/10">
+                    <div className="relative flex items-center gap-4">
+                      <div className="w-4 h-4 rounded-full border-2 border-white/40 bg-[#0a1414] shrink-0 z-10" />
+                      <div>
+                        <p className="text-sm text-white/80 font-medium">Plan Initiated</p>
+                        <p className="text-xs text-white/40 font-mono mt-0.5">Start: {new Date(selectedRR.startDate).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="relative flex items-center gap-4">
+                      <div className={`w-4 h-4 rounded-full border-2 ${selectedRR.status !== 'plan-prepared' ? 'border-[#5DFBC1] bg-[#0a1414]' : 'border-white/20 bg-[#0a1414]'} shrink-0 z-10`} />
+                      <div>
+                        <p className={`text-sm font-medium ${selectedRR.status !== 'plan-prepared' ? 'text-white' : 'text-white/40'}`}>Benefits Allocated</p>
+                        {selectedRR.status !== 'plan-prepared' && <p className="text-xs text-white/40 font-mono mt-0.5">Resources locked</p>}
+                      </div>
+                    </div>
+
+                    <div className="relative flex items-center gap-4">
+                      <div className={`w-4 h-4 rounded-full border-2 ${['rehabilitated', 'resettled'].includes(selectedRR.status) ? 'border-[#ABFF02] bg-[#ABFF02]' : 'border-white/20 bg-[#0a1414]'} shrink-0 z-10`} />
+                      <div>
+                        <p className={`text-sm font-medium ${['rehabilitated', 'resettled'].includes(selectedRR.status) ? 'text-[#ABFF02]' : 'text-white/40'}`}>Plan Completed</p>
+                        {['rehabilitated', 'resettled'].includes(selectedRR.status) && selectedRR.completionDate && (
+                          <p className="text-xs text-white/40 font-mono mt-0.5">Done: {new Date(selectedRR.completionDate).toLocaleDateString()}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              
+              <div className="p-4 border-t border-white/5 bg-black/20 flex justify-end gap-3">
+                <button onClick={() => setSelectedRR(null)} className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-white transition-colors">Close</button>
+                {!['rehabilitated', 'resettled'].includes(selectedRR.status) && (
+                   <button className="px-4 py-2 bg-[#ABFF02] hover:bg-[#bbf041] text-black font-medium rounded-lg text-sm transition-colors">Mark as Completed</button>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
+

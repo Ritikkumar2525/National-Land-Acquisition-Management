@@ -24,14 +24,8 @@ export function PageIntro({ children }: { children: React.ReactNode }) {
       // 0.0s: Logo fades and scales in, stays on screen
       setPhase('logo');
       
-      // 3.5s: Horizontal capsule reveal starts creeping extremely slowly
-      setTimeout(() => setPhase('capsule'), 3500);
-      
-      // 6.5s: Image expands vertically and scales into position
-      setTimeout(() => setPhase('expand'), 6500);
-      
-      // 15.0s: Intro completely disappears after a glacial, cinematic hold
-      setTimeout(() => setPhase('complete'), 15000);
+      // 4.0s: Intro completely disappears after a cinematic hold on the logo
+      setTimeout(() => setPhase('complete'), 4000);
     }
   }, []);
 
@@ -67,34 +61,7 @@ export function PageIntro({ children }: { children: React.ReactNode }) {
               )}
             </AnimatePresence>
 
-            {/* Horizontal Image Reveal */}
-            <motion.div
-              className="absolute z-10 overflow-hidden flex items-center justify-center bg-[#031515]"
-              initial={{ width: '10vw', height: '80px', borderRadius: '999px', opacity: 0 }}
-              animate={{
-                width: (phase === 'capsule' || phase === 'expand') ? '92vw' : '10vw',
-                height: phase === 'expand' ? '65vh' : '80px',
-                borderRadius: phase === 'expand' ? '32px' : '999px',
-                opacity: (phase === 'capsule' || phase === 'expand') ? 1 : 0
-              }}
-              transition={{ 
-                duration: phase === 'expand' ? 4.5 : 3.0, 
-                ease: LUXURY_EASING,
-              }}
-            >
-              <motion.img
-                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2800"
-                alt="NLAMS Cinematic Reveal"
-                className="absolute min-w-[100vw] min-h-[100vh] object-cover opacity-60 mix-blend-screen"
-                initial={{ scale: 1.08, x: -20 }}
-                animate={{
-                  scale: phase === 'expand' ? 1 : 1.08,
-                  x: phase === 'expand' ? 0 : -20
-                }}
-                transition={{ duration: 8.5, ease: LUXURY_EASING }}
-              />
-              <div className="absolute inset-0 bg-[#052424]/30 mix-blend-multiply pointer-events-none" />
-            </motion.div>
+
           </motion.div>
         )}
       </AnimatePresence>

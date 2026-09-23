@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Search, Filter, Layers, Menu, X } from "lucide-react";
+import { Search, Filter, Layers, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { mockParcelGeoJSON } from "@/lib/mock-data";
 
 const MAP_STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
-const CENTER: [number, number] = [73.7, 24.6];
-const ZOOM = 11;
+const CENTER: [number, number] = [73.735, 24.615]; // Perfectly centered on the contiguous blocks
+const ZOOM = 13.5;
 
 const STATUS_COLORS: Record<string, string> = {
   identified: "#eab308",
@@ -19,10 +19,32 @@ const STATUS_COLORS: Record<string, string> = {
   closed: "#6b7280",
 };
 
-function MapContainer() {
+function MapContainer({ searchTerm, activeStatuses }: { searchTerm: string, activeStatuses: string[] }) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+
+  // Update map data when filters change
+  useEffect(() => {
+    if (!mapRef.current || !mapLoaded) return;
+    
+    // Filter the mock data
+    const filteredFeatures = mockParcelGeoJSON.features.filter((f: any) => {
+      const props = f.properties;
+      const matchesSearch = props.ownerName.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                            props.identifier.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesStatus = activeStatuses.includes(props.status);
+      return matchesSearch && matchesStatus;
+    });
+
+    const source = mapRef.current.getSource("parcels");
+    if (source) {
+      source.setData({
+        type: 'FeatureCollection',
+        features: filteredFeatures
+      });
+    }
+  }, [searchTerm, activeStatuses, mapLoaded]);
 
   useEffect(() => {
     if (mapRef.current || !mapContainer.current) return;
@@ -60,7 +82,6 @@ function MapContainer() {
           if (!isMounted) return;
           setMapLoaded(true);
           
-          // Force a resize in case the container dimensions were 0 during initialization
           setTimeout(() => map.resize(), 100);
           setTimeout(() => map.resize(), 500);
 
@@ -83,7 +104,7 @@ function MapContainer() {
                 "compensated", STATUS_COLORS.compensated,
                 "possession", STATUS_COLORS.possession,
                 "closed", STATUS_COLORS.closed,
-                "#ABFF02", // fallback
+                "#ABFF02",
               ],
               "fill-opacity": 0.6,
             },
@@ -103,7 +124,7 @@ function MapContainer() {
               .setLngLat(e.lngLat)
               .setHTML(
                 `<div style="padding:12px;max-width:240px;font-family:sans-serif;color:#052424">
-                  <h3 style="font-weight:600;font-size:16px;border-bottom:1px solid #eee;padding-bottom:6px;margin-bottom:8px">Parcel ${props.id}</h3>
+                  <h3 style="font-weight:600;font-size:16px;border-bottom:1px solid #eee;padding-bottom:6px;margin-bottom:8px">Parcel ${props.identifier}</h3>
                   <p style="font-size:13px;margin:4px 0"><b>Owner:</b> ${props.ownerName}</p>
                   <p style="font-size:13px;margin:4px 0"><b>Area:</b> ${props.area} acres</p>
                   <p style="font-size:13px;margin:4px 0"><b>Survey:</b> ${props.surveyNumber}</p>
@@ -156,6 +177,8 @@ function MapContainer() {
 
 export default function MapPage() {
   const [isPanelOpen, setIsPanelOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [activeStatuses, setActiveStatuses] = useState<string[]>(Object.keys(STATUS_COLORS));
 
   // Auto-open panel on desktop, closed on mobile initially
   useEffect(() => {
@@ -164,9 +187,17 @@ export default function MapPage() {
     }
   }, []);
 
+  const toggleStatus = (status: string) => {
+    setActiveStatuses(prev => 
+      prev.includes(status) 
+        ? prev.filter(s => s !== status)
+        : [...prev, status]
+    );
+  };
+
   return (
     <div className="relative w-full overflow-hidden rounded-xl border border-white/10" style={{ height: "calc(100vh - 120px)" }}>
-      <MapContainer />
+      <MapContainer searchTerm={searchTerm} activeStatuses={activeStatuses} />
 
       {/* Map Controls Toggle for Mobile */}
       <button 
@@ -203,7 +234,9 @@ export default function MapPage() {
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
                 <input
                   type="text"
-                  placeholder="Search parcels..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Search parcels, owners..."
                   className="w-full pl-9 pr-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-[#ABFF02] focus:border-[#ABFF02] transition-colors font-secondary"
                 />
               </div>
@@ -226,7 +259,7 @@ export default function MapPage() {
               <div className="space-y-2">
                 {Object.entries(STATUS_COLORS).map(([status, color]) => (
                   <label key={status} className="flex items-center gap-3 cursor-pointer group">
-                    <input type="checkbox" defaultChecked className="rounded border-white/20 bg-white/5 text-[#ABFF02] focus:ring-[#ABFF02] focus:ring-offset-0 focus:ring-offset-transparent" />
+                    <input type="checkbox" checked={activeStatuses.includes(status)} onChange={() => toggleStatus(status)} className="rounded border-white/20 bg-white/5 text-[#ABFF02] focus:ring-[#ABFF02] focus:ring-offset-0 focus:ring-offset-transparent" />
                     <div className="w-3 h-3 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.1)] border border-white/20" style={{ backgroundColor: color }} />
                     <span className="text-sm text-white/60 capitalize group-hover:text-white transition-colors font-secondary">{status}</span>
                   </label>

@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   IndianRupee, Search, Filter, Download, 
   CheckCircle2, Clock, ShieldCheck, ArrowUpRight, 
-  Wallet, Landmark, AlertCircle
+  Wallet, Landmark, AlertCircle, X, FileText
 } from "lucide-react";
 import { mockCompensations, mockProjects } from "@/lib/mock-data";
 
 export default function CompensationPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [selectedRecord, setSelectedRecord] = useState<any>(null);
 
   // Calculate aggregates
   const totalAssessed = mockCompensations.reduce((sum, comp) => sum + comp.assessedAmount, 0);
@@ -201,7 +202,7 @@ export default function CompensationPage() {
                       </div>
                     </td>
                     <td className="p-4 text-right">
-                      <button className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary">
+                      <button onClick={() => setSelectedRecord(comp)} className="text-xs text-[#ABFF02] opacity-0 group-hover:opacity-100 transition-opacity hover:underline font-secondary">
                         View Details
                       </button>
                     </td>
@@ -220,6 +221,125 @@ export default function CompensationPage() {
           </table>
         </div>
       </motion.div>
+
+      {/* MODALS OVERLAY */}
+      <AnimatePresence>
+        {selectedRecord && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          >
+            {/* Backdrop */}
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedRecord(null)} />
+            
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              className="relative w-full max-w-2xl bg-[#0a1414] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between p-6 border-b border-white/5 bg-black/20">
+                <div>
+                  <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+                    Compensation Details
+                    {selectedRecord.status === 'disbursed' && <span className="px-2 py-0.5 rounded text-[10px] bg-[#ABFF02]/20 text-[#ABFF02] border border-[#ABFF02]/30 uppercase tracking-widest font-mono">Disbursed</span>}
+                    {selectedRecord.status === 'pending' && <span className="px-2 py-0.5 rounded text-[10px] bg-white/10 text-white/60 border border-white/20 uppercase tracking-widest font-mono">Pending</span>}
+                    {selectedRecord.status === 'assessed' && <span className="px-2 py-0.5 rounded text-[10px] bg-[#FB6B3C]/20 text-[#FB6B3C] border border-[#FB6B3C]/30 uppercase tracking-widest font-mono">Assessed</span>}
+                    {selectedRecord.status === 'approved' && <span className="px-2 py-0.5 rounded text-[10px] bg-[#3b82f6]/20 text-[#3b82f6] border border-[#3b82f6]/30 uppercase tracking-widest font-mono">Approved</span>}
+                  </h2>
+                  <p className="text-sm text-white/50 mt-1 font-mono">{selectedRecord.parcelId} • {mockProjects.find(p => p.id === selectedRecord.projectId)?.name}</p>
+                </div>
+                <button onClick={() => setSelectedRecord(null)} className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-white/50 hover:text-white transition-colors">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 overflow-y-auto space-y-6">
+                
+                {/* Beneficiary Info */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Beneficiary</p>
+                    <p className="text-base text-white font-medium">{selectedRecord.ownerName}</p>
+                    <p className="text-xs text-white/40 mt-1 font-mono">Aadhar: XXXX-XXXX-4921</p>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Bank Account</p>
+                    <p className="text-base text-white font-medium">State Bank of India</p>
+                    <p className="text-xs text-white/40 mt-1 font-mono">Acct: *******8832 | IFSC: SBIN000123</p>
+                  </div>
+                </div>
+
+                {/* Calculation Breakdown */}
+                <div className="bg-black/40 border border-white/10 rounded-xl overflow-hidden">
+                  <div className="p-4 border-b border-white/5 bg-white/[0.02]">
+                    <h3 className="text-sm font-medium text-white flex items-center gap-2"><FileText className="w-4 h-4 text-[#5DFBC1]"/> Assessment Breakdown</h3>
+                  </div>
+                  <div className="p-4 space-y-3">
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-white/60">Base Land Value (Guideline)</span>
+                      <span className="text-white font-mono">{formatCurrency(selectedRecord.assessedAmount * 0.4)}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-white/60">Solatium (100% of Base)</span>
+                      <span className="text-white font-mono">{formatCurrency(selectedRecord.assessedAmount * 0.4)}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-white/60">Structures & Assets Valuation</span>
+                      <span className="text-white font-mono">{formatCurrency(selectedRecord.assessedAmount * 0.2)}</span>
+                    </div>
+                    <div className="pt-3 border-t border-white/10 flex justify-between items-center">
+                      <span className="text-white font-medium">Total Assessed Value</span>
+                      <span className="text-xl text-[#ABFF02] font-mono">{formatCurrency(selectedRecord.assessedAmount)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Status Timeline */}
+                <div className="bg-black/40 border border-white/10 rounded-xl p-5">
+                  <h3 className="text-sm font-medium text-white mb-4">Payment Trail</h3>
+                  <div className="space-y-4 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px before:h-full before:w-0.5 before:bg-white/10">
+                    <div className="relative flex items-center gap-4">
+                      <div className="w-4 h-4 rounded-full border-2 border-[#5DFBC1] bg-[#0a1414] shrink-0 z-10" />
+                      <div>
+                        <p className="text-sm text-white font-medium">Assessment Finalized</p>
+                        <p className="text-xs text-white/40 font-mono mt-0.5">2026-08-15 by LAO Udaipur</p>
+                      </div>
+                    </div>
+                    <div className="relative flex items-center gap-4">
+                      <div className={`w-4 h-4 rounded-full border-2 ${['approved', 'disbursed'].includes(selectedRecord.status) ? 'border-[#5DFBC1] bg-[#0a1414]' : 'border-white/20 bg-[#0a1414]'} shrink-0 z-10`} />
+                      <div>
+                        <p className={`text-sm font-medium ${['approved', 'disbursed'].includes(selectedRecord.status) ? 'text-white' : 'text-white/40'}`}>Financial Approval</p>
+                        {['approved', 'disbursed'].includes(selectedRecord.status) && <p className="text-xs text-white/40 font-mono mt-0.5">2026-08-20 by Ministry of Finance</p>}
+                      </div>
+                    </div>
+                    <div className="relative flex items-center gap-4">
+                      <div className={`w-4 h-4 rounded-full border-2 ${selectedRecord.status === 'disbursed' ? 'border-[#ABFF02] bg-[#ABFF02]' : 'border-white/20 bg-[#0a1414]'} shrink-0 z-10`} />
+                      <div>
+                        <p className={`text-sm font-medium ${selectedRecord.status === 'disbursed' ? 'text-[#ABFF02]' : 'text-white/40'}`}>Fund Disbursed</p>
+                        {selectedRecord.status === 'disbursed' && <p className="text-xs text-white/40 font-mono mt-0.5">UTR: SBIN4928189392 • 2026-09-01</p>}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              
+              <div className="p-4 border-t border-white/5 bg-black/20 flex justify-end gap-3">
+                <button onClick={() => setSelectedRecord(null)} className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-white transition-colors">Close</button>
+                {selectedRecord.status !== 'disbursed' && (
+                   <button className="px-4 py-2 bg-[#ABFF02] hover:bg-[#bbf041] text-black font-medium rounded-lg text-sm transition-colors">Authorize Payment</button>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
+

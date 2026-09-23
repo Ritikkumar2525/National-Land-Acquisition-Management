@@ -15,12 +15,16 @@ import { HeroScene } from "@/components/three/HeroScene";
 
 import { PageIntro } from "@/components/animations/PageIntro";
 
+import { Navbar } from "@/components/layout/Navbar";
+
 export default function AppEntryPage() {
   const router = useRouter();
   const [email, setEmail] = useState("admin@nlams.gov.in");
   const [password, setPassword] = useState("sih2026-demo");
+  const [otp, setOtp] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginMethod, setLoginMethod] = useState<'password' | 'otp'>('password');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,6 +47,7 @@ export default function AppEntryPage() {
   return (
     <PageIntro>
       <main className="w-full relative flex flex-col bg-[#052424] font-primary">
+      <Navbar />
       {/* Original Hero Section */}
       <section className="relative flex w-full h-screen overflow-hidden">
         {/* 3D Background */}
@@ -143,30 +148,63 @@ export default function AppEntryPage() {
                 </div>
               </motion.div>
 
-              <motion.div variants={item}>
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <label className="text-xs font-mono text-white/50 uppercase tracking-wider">Password</label>
+              {loginMethod === 'password' ? (
+                <motion.div variants={item}>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-mono text-white/50 uppercase tracking-wider">Password</label>
+                    </div>
+                    <div className="relative">
+                      <Input
+                        type={showPassword ? "text" : "password"}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="pl-11 w-full bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#ABFF02]/50 focus:ring-[#ABFF02]/20"
+                        required
+                        readOnly={isLoggingIn}
+                      />
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+                      >
+                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
                   </div>
-                  <div className="relative">
-                    <Input
-                      type={showPassword ? "text" : "password"}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="pl-11 w-full bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#ABFF02]/50 focus:ring-[#ABFF02]/20"
-                      required
-                      readOnly={isLoggingIn}
-                    />
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
+                </motion.div>
+              ) : (
+                <motion.div variants={item}>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-mono text-white/50 uppercase tracking-wider">One-Time Password (OTP)</label>
+                    </div>
+                    <div className="relative">
+                      <Input
+                        type="text"
+                        placeholder="Enter 6-digit OTP"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value)}
+                        className="pl-11 w-full bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#ABFF02]/50 focus:ring-[#ABFF02]/20 tracking-[0.25em] font-mono text-center"
+                        required
+                        maxLength={6}
+                        readOnly={isLoggingIn}
+                      />
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                    </div>
                   </div>
-                </div>
+                </motion.div>
+              )}
+
+              <motion.div variants={item} className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setLoginMethod(prev => prev === 'password' ? 'otp' : 'password')}
+                  className="text-xs font-mono text-[#ABFF02] hover:text-[#bbf041] hover:underline"
+                >
+                  {loginMethod === 'password' ? 'Login with OTP instead' : 'Login with Password instead'}
+                </button>
               </motion.div>
 
               <motion.div variants={item}>
