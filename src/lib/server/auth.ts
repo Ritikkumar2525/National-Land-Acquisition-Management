@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { cookies, headers } from 'next/headers';
 import { getPool } from '@/db';
+import { normalizeIpAddress } from '@/lib/server/audit';
 import type { User, UserRole } from '@/types';
 import {
   SESSION_COOKIE_NAME,
@@ -86,7 +87,7 @@ export async function createUserSession(params: {
       params.userId,
       tokenHash,
       params.keepLoggedIn,
-      params.ipAddress ?? null,
+      normalizeIpAddress(params.ipAddress),
       params.userAgent ?? null,
       expiresAt,
     ]
@@ -227,10 +228,15 @@ export function getRequestMeta(request: Request): {
   ipAddress: string | null;
   userAgent: string | null;
 } {
+  const cfIp = request.headers.get('cf-connecting-ip');
   const forwarded = request.headers.get('x-forwarded-for');
   const realIp = request.headers.get('x-real-ip');
   return {
-    ipAddress: forwarded ?? realIp ?? '127.0.0.1',
+    ipAddress:
+      normalizeIpAddress(cfIp) ??
+      normalizeIpAddress(forwarded) ??
+      normalizeIpAddress(realIp) ??
+      '127.0.0.1',
     userAgent: request.headers.get('user-agent'),
   };
 }
