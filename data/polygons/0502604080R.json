@@ -1,0 +1,212 @@
+{
+  "gisCode": "0502604080R",
+  "updatedAt": "2026-12-02T16:40:41.839Z",
+  "polygons": {
+    "9//17": {
+      "plotNo": "9//17",
+      "plotId": "JZnz9-nKRm2bA9hWz9v4NA",
+      "shapeType": "polygon",
+      "vertexCount": 5,
+      "fillRatio": 0.6864,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0438813, 28.4928413],
+            [77.0438746, 28.4924935],
+            [77.0445593, 28.4924832],
+            [77.0445698, 28.4930276],
+            [77.0441902, 28.4930333],
+            [77.0438813, 28.4928413]
+          ]
+        ]
+      }
+    },
+    "20//3": {
+      "plotNo": "20//3",
+      "plotId": "AXOZRC9kSReEXTHsSqlCtg",
+      "shapeType": "polygon",
+      "vertexCount": 5,
+      "fillRatio": 0.7399,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0431794, 28.4919593],
+            [77.0431689, 28.4914149],
+            [77.0438536, 28.4914046],
+            [77.0438632, 28.4919038],
+            [77.0437079, 28.4919514],
+            [77.0431794, 28.4919593]
+          ]
+        ]
+      }
+    },
+    "20//1": {
+      "plotNo": "20//1",
+      "plotId": "KXLO6iFwT4-rgo4bNvfQDg",
+      "shapeType": "polygon",
+      "vertexCount": 3,
+      "fillRatio": 0.3715,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0424929, 28.4918789],
+            [77.0419878, 28.4914327],
+            [77.0424842, 28.4914252],
+            [77.0424929, 28.4918789]
+          ]
+        ]
+      }
+    },
+    "9//16": {
+      "plotNo": "9//16",
+      "plotId": "6kmyiQqaSIu-JKfajp6tiw",
+      "shapeType": "rectangle",
+      "vertexCount": 4,
+      "fillRatio": 0.7475,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0445593, 28.4924832],
+            [77.045244, 28.4924729],
+            [77.0452545, 28.4930173],
+            [77.0445698, 28.4930276],
+            [77.0445593, 28.4924832]
+          ]
+        ]
+      }
+    },
+    "9//14": {
+      "plotNo": "9//14",
+      "plotId": "6imcbK8BRwm34L5XHDkbeQ",
+      "shapeType": "polygon",
+      "vertexCount": 3,
+      "fillRatio": 0.3715,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0445744, 28.4932695],
+            [77.0441932, 28.4930332],
+            [77.0445698, 28.4930276],
+            [77.0445744, 28.4932695]
+          ]
+        ]
+      }
+    },
+    "20//5/2": {
+      "plotNo": "20//5/2",
+      "plotId": "dvyS2abkSuK0zUrDbowjJw",
+      "shapeType": "polygon",
+      "vertexCount": 3,
+      "fillRatio": 0.3715,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0445424, 28.4916061],
+            [77.0445383, 28.4913943],
+            [77.0450176, 28.4913871],
+            [77.0445424, 28.4916061]
+          ]
+        ]
+      }
+    },
+    "9//18": {
+      "plotNo": "9//18",
+      "plotId": "qTSPIeCeS4OEyx2C2jrxYw",
+      "shapeType": "polygon",
+      "vertexCount": 3,
+      "fillRatio": 0.3715,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0438813, 28.4928413],
+            [77.0433439, 28.4925014],
+            [77.0438746, 28.4924935],
+            [77.0438813, 28.4928413]
+          ]
+        ]
+      }
+    },
+    "9//24": {
+      "plotNo": "9//24",
+      "plotId": "Vv3VF4eiS9i9rVfgepB-Qg",
+      "shapeType": "rectangle",
+      "vertexCount": 4,
+      "fillRatio": 0.7475,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0438641, 28.4919491],
+            [77.0445488, 28.4919388],
+            [77.0445593, 28.4924832],
+            [77.0438746, 28.4924935],
+            [77.0438641, 28.4919491]
+          ]
+        ]
+      }
+    },
+    "9//25": {
+      "plotNo": "9//25",
+      "plotId": "S0PT3QuCSHqBqHA0r08rGg",
+      "shapeType": "rectangle",
+      "vertexCount": 4,
+      "fillRatio": 0.7475,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0445488, 28.4919388],
+            [77.0452335, 28.4919284],
+            [77.045244, 28.4924729],
+            [77.0445593, 28.4924832],
+            [77.0445488, 28.4919388]
+          ]
+        ]
+      }
+    },
+    "9//22/2": {
+      "plotNo": "9//22/2",
+      "plotId": "7J61z5KeShG0UjhPSXYMyw",
+      "shapeType": "polygon",
+      "vertexCount": 3,
+      "fillRatio": 0.3726,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0427554, 28.4920822],
+            [77.0426316, 28.4919676],
+            [77.042974, 28.4919624],
+            [77.0427554, 28.4920822]
+          ]
+        ]
+      }
+    },
+    "20//4/2": {
+      "plotNo": "20//4/2",
+      "plotId": "pJZ3JiouSdOAWrG4MAUcWA",
+      "shapeType": "polygon",
+      "vertexCount": 4,
+      "fillRatio": 0.5331,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0438632, 28.4919037],
+            [77.0438536, 28.4914046],
+            [77.0445383, 28.4913943],
+            [77.0445424, 28.4916107],
+            [77.0438632, 28.4919037]
+          ]
+        ]
+      }
+    }
+  }
+}

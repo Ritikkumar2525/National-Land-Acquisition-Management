@@ -72,7 +72,7 @@ export interface Parcel {
   status: ParcelStatus;
   ownerName: string;
   coordinates: [number, number]; // [lng, lat]
-  geometry?: GeoJSON.Polygon;
+  geometry?: { type: 'Polygon'; coordinates: number[][][] };
   surveyNumber: string;
   landType: string;
   createdAt: string;

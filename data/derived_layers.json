@@ -1,0 +1,72 @@
+[
+  {
+    "id": "uSR5AGomSimgniZtUdIqmg",
+    "layerCode": "Vertices",
+    "geometryType": "POINT",
+    "layerDescription": "Vertices",
+    "sldRule": "<PointSymbolizer>\n <Graphic>\n   <Mark>\n     <WellKnownName>circle</WellKnownName>\n     <Fill>\n       <CssParameter name=\"fill\">#009900</CssParameter>\n       <CssParameter name=\"fill-opacity\">0.2</CssParameter>\n     </Fill>\n     <Stroke>\n       <CssParameter name=\"stroke\">#000000</CssParameter>\n       <CssParameter name=\"stroke-width\">0.1</CssParameter>\n     </Stroke>\n   </Mark>\n   <Size>12</Size>\n </Graphic>\n</PointSymbolizer>\n<TextSymbolizer>\n <Label>\n   <ogc:PropertyName>name</ogc:PropertyName>\n </Label>\n <Fill>\n   <CssParameter name=\"fill\">#000000</CssParameter>\n </Fill>\n</TextSymbolizer>",
+    "selected": false,
+    "layerIcon": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAc0lEQVR4Xu3MQQ6AMAhEUe5/tt7EQ9SUSRodGTCmCxf9cSPQZ31RxoOvbaiugOwS7+7JNR63o80v5+IFEcTxtSemGlJWNEqVX0Khxf9jVEFPZbzigZdba6BQ6QrqwjKPT714ivAMYkKgbDfLCVRfvGxDdSdCmC4CZVx5rwAAAABJRU5ErkJggg==",
+    "extraAttributes": null,
+    "categoryCode": null,
+    "categoryTitle": null,
+    "autoShowLayer": null,
+    "layerType": null
+  },
+  {
+    "id": "MXyP3NzkSmOh34_dlD9WOQ",
+    "layerCode": "Border Length (Normalized)",
+    "geometryType": "LINESTRING",
+    "layerDescription": "Border Length (Normalized)",
+    "sldRule": " <LineSymbolizer>\n         <Stroke>\n           <CssParameter name=\"stroke\">#00FC00</CssParameter>\n           <CssParameter name=\"stroke-width\">0.5</CssParameter>\n          \n         </Stroke>\n       </LineSymbolizer>\n<TextSymbolizer>\n         <Label>\n           <ogc:PropertyName>name</ogc:PropertyName>\n         </Label>\n<Font>\n           <CssParameter name=\"font-family\">Arial</CssParameter>\n           <CssParameter name=\"font-size\">8</CssParameter>\n           <CssParameter name=\"font-style\">normal</CssParameter>\n          \n         </Font>\n       <LabelPlacement>\n  <LinePlacement>\n    <PerpendicularOffset>\n5\n    </PerpendicularOffset>\n  </LinePlacement>\n</LabelPlacement>\n         <Fill>\n           <CssParameter name=\"fill\">#DF01A50</CssParameter>\n         </Fill>\n        \n         <VendorOption name=\"followLine\">true</VendorOption>\n         <VendorOption name=\"maxAngleDelta\">90</VendorOption>\n         <VendorOption name=\"maxDisplacement\">400</VendorOption>\n         \n       </TextSymbolizer>",
+    "selected": false,
+    "layerIcon": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAa0lEQVR4Xu2PUQrAIAxDe/8zD+rAIS7UJhW/xh7+2CYPNT+E4WCXX4TYZfd5TeYLpfdB8axwEJH0B9nOoy+siEPKEwCMVvuDoHNM5FuuZaHqytIlF4nqLp4TXVpIcPFEh7rIeiZ3ZbsSHxY18+SJg5w9I0kAAAAASUVORK5CYII=",
+    "extraAttributes": null,
+    "categoryCode": null,
+    "categoryTitle": null,
+    "autoShowLayer": null,
+    "layerType": null
+  },
+  {
+    "id": "xMDfjGRqT-WSI_IjDY_aIV",
+    "layerCode": "PNIU",
+    "geometryType": "POINT",
+    "layerDescription": "PNIU",
+    "sldRule": " <PointSymbolizer>\n         <Graphic>\n           <Mark>\n             <WellKnownName>circle</WellKnownName>\n             <Fill>\n               <CssParameter name=\"fill\">#FF0000</CssParameter>\n             </Fill>\n           </Mark>\n           <Size>6</Size>\n         </Graphic>\n       </PointSymbolizer>\n       <TextSymbolizer>\n         <Label>\n           <ogc:PropertyName>name</ogc:PropertyName>\n         </Label>\n<Font>\n           <CssParameter name=\"font-family\">Arial</CssParameter>\n           <CssParameter name=\"font-size\">16</CssParameter>\n           <CssParameter name=\"font-style\">normal</CssParameter>\n           <CssParameter name=\"font-weight\">bold</CssParameter>\n         </Font>\n<LabelPlacement>\n              <PointPlacement>\n                <AnchorPoint>\n                  <AnchorPointX>0.5</AnchorPointX>\n                  <AnchorPointY>0.5</AnchorPointY>\n                </AnchorPoint>\n<Rotation>\n  -30\n</Rotation>\n              </PointPlacement>\n            </LabelPlacement>\n         <Fill>\n           <CssParameter name=\"fill\">#0000FF</CssParameter>\n         </Fill>\n       </TextSymbolizer>\n<VendorOption name=\"maxDisplacement\">10</VendorOption>",
+    "selected": false,
+    "layerIcon": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAPklEQVR4Xu3MMQoAMAhD0dz/0hbHWjRFMubhZOAjRFAfWw5xDnEsBFzXm7akCZXKPhRPqzdtSRb65hDnEHcAtz+Fzxq2lVMAAAAASUVORK5CYII=",
+    "extraAttributes": null,
+    "categoryCode": null,
+    "categoryTitle": null,
+    "autoShowLayer": null,
+    "layerType": null
+  },
+  {
+    "id": "MVe8S38iT1uhETcXSbCXhg",
+    "layerCode": "Pending For Approval",
+    "geometryType": "POLYGON",
+    "layerDescription": "Pending For Approval",
+    "sldRule": "<PolygonSymbolizer>\n        <Fill>\n            <CssParameter name=\"fill\">#0099cc</CssParameter>\n        </Fill>\n    </PolygonSymbolizer><LineSymbolizer>\n         <Stroke>\n           <CssParameter name=\"stroke\">#FF0000</CssParameter>\n         </Stroke>\n\t\t </LineSymbolizer>",
+    "selected": false,
+    "layerIcon": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAaUlEQVR4XuXMQQ6AMAhE0bn/DbyTdxqDLFpJIVJpTPSHTQl9YFGwi9l+DAHR9If9wwZg272pgYwit+bd8pVXoKQiP+xCq4HyCldCoZKBKJbHeQrHkDbipiDtyj2AtJMLFN6FtDIo7MPQAeZVzt4bM0+JAAAAAElFTkSuQmCC",
+    "extraAttributes": null,
+    "categoryCode": null,
+    "categoryTitle": null,
+    "autoShowLayer": null,
+    "layerType": null
+  },
+  {
+    "id": "-y4Z9HFcTOG2v0bFwQnZlg",
+    "layerCode": "Border Length",
+    "geometryType": "LINESTRING",
+    "layerDescription": "Border Length",
+    "sldRule": "<LineSymbolizer>\n         <Stroke>\n           <CssParameter name=\"stroke\">#FC0000</CssParameter>\n           <CssParameter name=\"stroke-width\">0.5</CssParameter>\n         \n         </Stroke>\n       </LineSymbolizer>\n<TextSymbolizer>\n         <Label>\n           <ogc:PropertyName>name</ogc:PropertyName>\n         </Label>\n<Font>\n           <CssParameter name=\"font-family\">Arial</CssParameter>\n           <CssParameter name=\"font-size\">18</CssParameter>\n           <CssParameter name=\"font-style\">normal</CssParameter>\n       <CssParameter name=\"font-weight\">bold</CssParameter>\n         \n         </Font>\n       <LabelPlacement>\n  <LinePlacement>\n    <PerpendicularOffset>\n5\n    </PerpendicularOffset>\n  </LinePlacement>\n</LabelPlacement>\n         <Fill>\n           <CssParameter name=\"fill\">#000000</CssParameter>\n         </Fill>\n       \n         <VendorOption name=\"followLine\">true</VendorOption>\n         <VendorOption name=\"maxAngleDelta\">90</VendorOption>\n         <VendorOption name=\"maxDisplacement\">400</VendorOption>\n         \n       </TextSymbolizer>",
+    "selected": false,
+    "layerIcon": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAaUlEQVR4Xu2PUQrAMAhDvf+ZB24glJJZY0q/xh790uRhzQ9hONjlFyGX2fPmiSaKPiiCZPSm6A+qnWdfWJGHOicAGFX7g6RzTORbrmVBdVVpyUWifRfPNV2tUMfFEwF1kfVM7ap2Eh8W3QuTiYN2C4efAAAAAElFTkSuQmCC",
+    "extraAttributes": null,
+    "categoryCode": null,
+    "categoryTitle": null,
+    "autoShowLayer": null,
+    "layerType": null
+  }
+]

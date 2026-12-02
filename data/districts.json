@@ -1,0 +1,91 @@
+[
+  {
+    "code": "05",
+    "name": "Gurugram",
+    "hasData": true,
+    "tehsilCount": 9,
+    "tehsils": [
+      {
+        "code": "136",
+        "name": "Badshahpur",
+        "hasData": true,
+        "villageCount": 17,
+        "ulpinCount": 24660,
+        "localFile": "05_gurugram__136_badshahpur.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "034",
+        "name": "Farrukhnagar",
+        "hasData": true,
+        "villageCount": 40,
+        "ulpinCount": 84900,
+        "localFile": "05_gurugram__034_farrukhnagar.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "026",
+        "name": "Gurugram",
+        "hasData": true,
+        "villageCount": 14,
+        "ulpinCount": 16055,
+        "localFile": "05_gurugram__026_gurugram.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "138",
+        "name": "Harsaru",
+        "hasData": true,
+        "villageCount": 17,
+        "ulpinCount": 38287,
+        "localFile": "05_gurugram__138_harsaru.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "137",
+        "name": "Kadipur",
+        "hasData": true,
+        "villageCount": 16,
+        "ulpinCount": 27680,
+        "localFile": "05_gurugram__137_kadipur.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "116",
+        "name": "Manesar",
+        "hasData": true,
+        "villageCount": 39,
+        "ulpinCount": 71869,
+        "localFile": "05_gurugram__116_manesar.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "029",
+        "name": "Pataudi",
+        "hasData": true,
+        "villageCount": 68,
+        "ulpinCount": 107280,
+        "localFile": "05_gurugram__029_pataudi.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "028",
+        "name": "Sohna",
+        "hasData": true,
+        "villageCount": 60,
+        "ulpinCount": 80874,
+        "localFile": "05_gurugram__028_sohna.json",
+        "villagePlotFilesCount": 0
+      },
+      {
+        "code": "135",
+        "name": "Wazirabad",
+        "hasData": true,
+        "villageCount": 20,
+        "ulpinCount": 30076,
+        "localFile": "05_gurugram__135_wazirabad.json",
+        "villagePlotFilesCount": 0
+      }
+    ]
+  }
+]

@@ -32,6 +32,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# python / ai-service caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+ai-service/.venv/
+
+# local object storage
+/.nlams-storage/
 
 # vercel
 .vercel

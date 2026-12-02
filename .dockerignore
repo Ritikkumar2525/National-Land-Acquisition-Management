@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.nlams-storage
+ai-service/.venv
+ai-service/.pytest_cache
+ai-service/**/__pycache__
+seed-assets/.cache
+*.log
+*.tsbuildinfo

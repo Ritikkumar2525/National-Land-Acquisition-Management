@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "2.0.0",
+  "source": "https://maps.revenueharyana.gov.in/home",
+  "generatedAt": "2026-12-02T12:27:20.508958+00:00",
+  "state": {
+    "code": "06",
+    "name": "Haryana",
+    "levelLabels": ["District", "Tehsil", "Village", "Map Type"],
+    "vsrLevelCount": 3,
+    "mapLevelCount": 1,
+    "disclaimer": "",
+    "ulpinCount": 17644595
+  },
+  "wms": {
+    "tileUrl": "https://maps.revenueharyana.gov.in/bhunakshaserver/WMS/tile",
+    "wmsUrl": "https://maps.revenueharyana.gov.in/bhunakshaserver/WMS",
+    "layers": {
+      "villageMap": {
+        "LAYERS": "VILLAGE_MAP",
+        "STYLES": "VILLAGE_MAP",
+        "transparent": true
+      },
+      "villageMapTransparent": {
+        "LAYERS": "VILLAGE_MAP",
+        "STYLES": "VILLAGE_MAP_TRANSPARENT",
+        "transparent": true
+      },
+      "plotSelection": {
+        "LAYERS": "PLOT_LIST",
+        "STYLES": "PLOT_SELECTION",
+        "transparent": true
+      },
+      "derivedLayer": {
+        "LAYERS": "DERIVED_LAYER"
+      },
+      "overlayLayer": {
+        "LAYERS": "OVERLAY_LAYER"
+      },
+      "sameOwnerPlotList": {
+        "LAYERS": "SAME_OWNER_PLOT_LIST",
+        "STYLES": "OWNER_PLOTS"
+      },
+      "stateBoundary": {
+        "LAYERS": "STATE_BOUNDARY",
+        "STYLES": "STATE_BOUNDARY",
+        "transparent": true
+      }
+    },
+    "baseLayers": {
+      "bhuvanSatellite": "https://bhuvan-ras2.nrsc.gov.in/tilecache/tilecache.py/1.0.0/bhuvan_imagery2/{z}/{x}/{y}.jpg",
+      "bhuvanLabelsWms": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms"
+    }
+  },
+  "districtDashboard": {
+    "plotSummary": {
+      "data": [
+        {
+          "districtCode": "05",
+          "districtName": "Gurugram",
+          "totalUlpinCount": 481681,
+          "village_import_count": 282,
+          "mismatched_map_plot": 97810,
+          "mismatched_area_count": 159372,
+          "trgt_vill_import_count": 282
+        }
+      ],
+      "message": "District-wise plot summary fetched successfully",
+      "status": "success"
+    },
+    "rorPlotCount": {
+      "data": {
+        "success": true,
+        "count": 23,
+        "data": [
+          {
+            "code": "01",
+            "name": "Ambala",
+            "totalParcel": 689351
+          },
+          {
+            "code": "02",
+            "name": "Bhiwani",
+            "totalParcel": 1163360
+          },
+          {
+            "code": "22",
+            "name": "Charkhi Dadri ",
+            "totalParcel": 529681
+          },
+          {
+            "code": "03",
+            "name": "Faridabad",
+            "totalParcel": 349782
+          },
+          {
+            "code": "04",
+            "name": "Fatehabad",
+            "totalParcel": 969949
+          },
+          {
+            "code": "05",
+            "name": "Gurugram",
+            "totalParcel": 553827
+          },
+          {
+            "code": "23",
+            "name": "Hansi",
+            "totalParcel": 507436
+          },
+          {
+            "code": "06",
+            "name": "Hissar",
+            "totalParcel": 1026013
+          },
+          {
+            "code": "07",
+            "name": "Jhajjar",
+            "totalParcel": 855233
+          },
+          {
+            "code": "08",
+            "name": "Jind",
+            "totalParcel": 1151912
+          },
+          {
+            "code": "09",
+            "name": "Kaithal",
+            "totalParcel": 892162
+          },
+          {
+            "code": "10",
+            "name": "Karnal",
+            "totalParcel": 966687
+          },
+          {
+            "code": "11",
+            "name": "Kurukshetra",
+            "totalParcel": 641135
+          },
+          {
+            "code": "12",
+            "name": "Mahindergarh",
+            "totalParcel": 831774
+          },
+          {
+            "code": "20",
+            "name": "Nuh",
+            "totalParcel": 617509
+          },
+          {
+            "code": "21",
+            "name": "Palwal",
+            "totalParcel": 617438
+          },
+          {
+            "code": "13",
+            "name": "Panchkula",
+            "totalParcel": 202058
+          },
+          {
+            "code": "14",
+            "name": "Panipat",
+            "totalParcel": 560296
+          },
+          {
+            "code": "15",
+            "name": "Rewari",
+            "totalParcel": 686815
+          },
+          {
+            "code": "16",
+            "name": "Rohtak",
+            "totalParcel": 734468
+          },
+          {
+            "code": "17",
+            "name": "Sirsa",
+            "totalParcel": 1677425
+          },
+          {
+            "code": "18",
+            "name": "Sonipat",
+            "totalParcel": 1032423
+          },
+          {
+            "code": "19",
+            "name": "Yamunanagar",
+            "totalParcel": 687611
+          }
+        ]
+      },
+      "message": "District ROR plot count fetched successfully",
+      "status": "success"
+    },
+    "targetImportCount": {
+      "data": [
+        {
+          "districtCode": "01",
+          "districtName": "Ambala",
+          "totalCount": 499
+        },
+        {
+          "districtCode": "02",
+          "districtName": "Bhiwani",
+          "totalCount": 272
+        },
+        {
+          "districtCode": "03",
+          "districtName": "Faridabad",
+          "totalCount": 192
+        },
+        {
+          "districtCode": "04",
+          "districtName": "Fatehabad",
+          "totalCount": 250
+        },
+        {
+          "districtCode": "05",
+          "districtName": "Gurugram",
+          "totalCount": 291
+        },
+        {
+          "districtCode": "06",
+          "districtName": "Hissar",
+          "totalCount": 179
+        },
+        {
+          "districtCode": "07",
+          "districtName": "Jhajjar",
+          "totalCount": 264
+        },
+        {
+          "districtCode": "08",
+          "districtName": "Jind",
+          "totalCount": 305
+        },
+        {
+          "districtCode": "09",
+          "districtName": "Kaithal",
+          "totalCount": 278
+        },
+        {
+          "districtCode": "10",
+          "districtName": "Karnal",
+          "totalCount": 436
+        },
+        {
+          "districtCode": "11",
+          "districtName": "Kurukshetra",
+          "totalCount": 419
+        },
+        {
+          "districtCode": "12",
+          "districtName": "Mahindergarh",
+          "totalCount": 374
+        },
+        {
+          "districtCode": "13",
+          "districtName": "Panchkula",
+          "totalCount": 253
+        },
+        {
+          "districtCode": "14",
+          "districtName": "Panipat",
+          "totalCount": 198
+        },
+        {
+          "districtCode": "15",
+          "districtName": "Rewari",
+          "totalCount": 412
+        },
+        {
+          "districtCode": "16",
+          "districtName": "Rohtak",
+          "totalCount": 147
+        },
+        {
+          "districtCode": "17",
+          "districtName": "Sirsa",
+          "totalCount": 331
+        },
+        {
+          "districtCode": "18",
+          "districtName": "Sonipat",
+          "totalCount": 349
+        },
+        {
+          "districtCode": "19",
+          "districtName": "Yamunanagar",
+          "totalCount": 655
+        },
+        {
+          "districtCode": "20",
+          "districtName": "Nuh",
+          "totalCount": 443
+        },
+        {
+          "districtCode": "21",
+          "districtName": "Palwal",
+          "totalCount": 288
+        },
+        {
+          "districtCode": "22",
+          "districtName": "Charkhi Dadri ",
+          "totalCount": 172
+        },
+        {
+          "districtCode": "23",
+          "districtName": "Hansi",
+          "totalCount": 97
+        }
+      ],
+      "message": "District wise Target Village Import count fetched successfully",
+      "status": "success"
+    }
+  },
+  "districtCount": 1,
+  "tehsilCount": 9,
+  "fetchedTehsilCount": 9,
+  "totalVillageSummaryRows": 291,
+  "targetTehsils": [
+    {
+      "file": "05_gurugram__136_badshahpur.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "136",
+      "tehsilName": "Badshahpur",
+      "villageCount": 17,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 694569.5576999992,
+        "ymin": 3133779.5438,
+        "xmax": 704668.9961486768,
+        "ymax": 3147569.7077394756
+      },
+      "boundsWgs84": {
+        "bbox": [76.9844865, 28.3150587, 77.0892146, 28.4396606],
+        "center": [77.0368505, 28.3773597]
+      },
+      "errorCount": 0,
+      "bytes": 3060373
+    },
+    {
+      "file": "05_gurugram__034_farrukhnagar.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "034",
+      "tehsilName": "Farrukhnagar",
+      "villageCount": 40,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 666867.9848999996,
+        "ymin": 3137322.620999999,
+        "xmax": 686497.5692999997,
+        "ymax": 3154468.664413059
+      },
+      "boundsWgs84": {
+        "bbox": [76.7042464, 28.3495301, 76.9042383, 28.5048766],
+        "center": [76.8042424, 28.4272033]
+      },
+      "errorCount": 0,
+      "bytes": 18950956
+    },
+    {
+      "file": "05_gurugram__026_gurugram.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "026",
+      "tehsilName": "Gurugram",
+      "villageCount": 14,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 694460.6808999998,
+        "ymin": 3147034.2972999993,
+        "xmax": 705378.3593174361,
+        "ymax": 3158834.6857999996
+      },
+      "boundsWgs84": {
+        "bbox": [76.986882, 28.4347241, 77.0987244, 28.5416078],
+        "center": [77.0428032, 28.488166]
+      },
+      "errorCount": 0,
+      "bytes": 3995645
+    },
+    {
+      "file": "05_gurugram__138_harsaru.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "138",
+      "tehsilName": "Harsaru",
+      "villageCount": 17,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 682705.9291000018,
+        "ymin": 3138526.7653000006,
+        "xmax": 694143.0388,
+        "ymax": 3155560.5910000005
+      },
+      "boundsWgs84": {
+        "bbox": [76.8642869, 28.3598385, 76.9826693, 28.5136519],
+        "center": [76.9234781, 28.4367452]
+      },
+      "errorCount": 0,
+      "bytes": 4543209
+    },
+    {
+      "file": "05_gurugram__137_kadipur.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "137",
+      "tehsilName": "Kadipur",
+      "villageCount": 16,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 689481.7231000004,
+        "ymin": 3143061.3584999996,
+        "xmax": 697938.9751530642,
+        "ymax": 3156526.6604
+      },
+      "boundsWgs84": {
+        "bbox": [76.9351007, 28.3989962, 77.0212751, 28.5212868],
+        "center": [76.9781879, 28.4601415]
+      },
+      "errorCount": 0,
+      "bytes": 3358087
+    },
+    {
+      "file": "05_gurugram__116_manesar.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "116",
+      "tehsilName": "Manesar",
+      "villageCount": 39,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 665660.2934000005,
+        "ymin": 3124117.039699999,
+        "xmax": 696389.7849000013,
+        "ymax": 3145365.9266999993
+      },
+      "boundsWgs84": {
+        "bbox": [76.6883688, 28.2322558, 77.0047919, 28.4206487],
+        "center": [76.8465804, 28.3264523]
+      },
+      "errorCount": 0,
+      "bytes": 16347512
+    },
+    {
+      "file": "05_gurugram__029_pataudi.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "029",
+      "tehsilName": "Pataudi",
+      "villageCount": 68,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 661821.5899468669,
+        "ymin": 3123272.0482227905,
+        "xmax": 713940.4096999994,
+        "ymax": 3154468.6646745475
+      },
+      "boundsWgs84": {
+        "bbox": [76.650338, 28.2235411, 77.1805797, 28.5048766],
+        "center": [76.9154588, 28.3642088]
+      },
+      "errorCount": 0,
+      "bytes": 12501183
+    },
+    {
+      "file": "05_gurugram__028_sohna.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "028",
+      "tehsilName": "Sohna",
+      "villageCount": 60,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 696415.1804999993,
+        "ymin": 3121143.2018,
+        "xmax": 719893.7588000009,
+        "ymax": 3141065.744710167
+      },
+      "boundsWgs84": {
+        "bbox": [77.002538, 28.198717, 77.2421596, 28.380699],
+        "center": [77.1223488, 28.289708]
+      },
+      "errorCount": 0,
+      "bytes": 9444246
+    },
+    {
+      "file": "05_gurugram__135_wazirabad.json",
+      "districtCode": "05",
+      "districtName": "Gurugram",
+      "tehsilCode": "135",
+      "tehsilName": "Wazirabad",
+      "villageCount": 20,
+      "totalPlotsFetched": 0,
+      "boundsEpsg32643": {
+        "xmin": 698030.7344744923,
+        "ymin": 3139125.8977999995,
+        "xmax": 713001.969100001,
+        "ymax": 3155171.285181353
+      },
+      "boundsWgs84": {
+        "bbox": [77.0218737, 28.3611176, 77.1744509, 28.5072735],
+        "center": [77.0981623, 28.4341955]
+      },
+      "errorCount": 0,
+      "bytes": 3614934
+    }
+  ],
+  "storageNote": "Indexed metadata scoped to Gurugram (districtCode=05). Plot coordinates, ROR area comparison, owners, and polygon geometries are fetched directly from https://maps.revenueharyana.gov.in/bhunakshaserver.",
+  "scope": "gurugram-live-bhunaksha"
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useMemo } from "react";
+import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -195,7 +196,7 @@ function Scene7_Closing({ position }: { position: [number, number, number] }) {
       <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
         <mesh>
           <icosahedronGeometry args={[5, 1]} />
-          <meshStandardMaterial color="#052424" wireframe stroke="#ABFF02" transparent opacity={0.3} />
+          <meshStandardMaterial color="#052424" emissive="#ABFF02" emissiveIntensity={0.6} wireframe transparent opacity={0.3} />
         </mesh>
       </Float>
     </group>
@@ -419,10 +420,13 @@ export function ProductExperience() {
             <h2 className="text-4xl md:text-6xl font-medium text-white mb-10 tracking-tight font-primary leading-tight drop-shadow-2xl">
               Building the digital foundation for India's next generation of infrastructure.
             </h2>
-            <button className="px-8 py-4 bg-[#ABFF02] hover:bg-[#bbf041] text-black font-semibold font-secondary rounded-xl transition-all shadow-[0_0_30px_rgba(171,255,2,0.2)] hover:shadow-[0_0_50px_rgba(171,255,2,0.4)] flex items-center gap-3 mx-auto group text-lg">
+            <Link
+              href="/dashboard"
+              className="px-8 py-4 bg-[#ABFF02] hover:bg-[#bbf041] text-black font-semibold font-secondary rounded-xl transition-all shadow-[0_0_30px_rgba(171,255,2,0.2)] hover:shadow-[0_0_50px_rgba(171,255,2,0.4)] inline-flex items-center gap-3 mx-auto group text-lg"
+            >
               Explore the Platform
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
           </div>
         </div>
         

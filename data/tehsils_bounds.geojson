@@ -1,0 +1,230 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "05136",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "136",
+        "tehsilName": "Badshahpur",
+        "villageCount": 17,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__136_badshahpur.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.9844865, 28.3150587],
+            [77.0892146, 28.3150587],
+            [77.0892146, 28.4396606],
+            [76.9844865, 28.4396606],
+            [76.9844865, 28.3150587]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05034",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "034",
+        "tehsilName": "Farrukhnagar",
+        "villageCount": 40,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__034_farrukhnagar.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.7042464, 28.3495301],
+            [76.9042383, 28.3495301],
+            [76.9042383, 28.5048766],
+            [76.7042464, 28.5048766],
+            [76.7042464, 28.3495301]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05026",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "026",
+        "tehsilName": "Gurugram",
+        "villageCount": 14,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__026_gurugram.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.986882, 28.4347241],
+            [77.0987244, 28.4347241],
+            [77.0987244, 28.5416078],
+            [76.986882, 28.5416078],
+            [76.986882, 28.4347241]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05138",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "138",
+        "tehsilName": "Harsaru",
+        "villageCount": 17,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__138_harsaru.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.8642869, 28.3598385],
+            [76.9826693, 28.3598385],
+            [76.9826693, 28.5136519],
+            [76.8642869, 28.5136519],
+            [76.8642869, 28.3598385]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05137",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "137",
+        "tehsilName": "Kadipur",
+        "villageCount": 16,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__137_kadipur.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.9351007, 28.3989962],
+            [77.0212751, 28.3989962],
+            [77.0212751, 28.5212868],
+            [76.9351007, 28.5212868],
+            [76.9351007, 28.3989962]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05116",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "116",
+        "tehsilName": "Manesar",
+        "villageCount": 39,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__116_manesar.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.6883688, 28.2322558],
+            [77.0047919, 28.2322558],
+            [77.0047919, 28.4206487],
+            [76.6883688, 28.4206487],
+            [76.6883688, 28.2322558]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05029",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "029",
+        "tehsilName": "Pataudi",
+        "villageCount": 68,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__029_pataudi.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.650338, 28.2235411],
+            [77.1805797, 28.2235411],
+            [77.1805797, 28.5048766],
+            [76.650338, 28.5048766],
+            [76.650338, 28.2235411]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05028",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "028",
+        "tehsilName": "Sohna",
+        "villageCount": 60,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__028_sohna.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.002538, 28.198717],
+            [77.2421596, 28.198717],
+            [77.2421596, 28.380699],
+            [77.002538, 28.380699],
+            [77.002538, 28.198717]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05135",
+      "properties": {
+        "districtCode": "05",
+        "districtName": "Gurugram",
+        "tehsilCode": "135",
+        "tehsilName": "Wazirabad",
+        "villageCount": 20,
+        "totalPlotsFetched": 0,
+        "file": "05_gurugram__135_wazirabad.json"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.0218737, 28.3611176],
+            [77.1744509, 28.3611176],
+            [77.1744509, 28.5072735],
+            [77.0218737, 28.5072735],
+            [77.0218737, 28.3611176]
+          ]
+        ]
+      }
+    }
+  ]
+}
